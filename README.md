@@ -21,24 +21,25 @@ The downloadable résumé is `public/resume.pdf` (a web copy without the phone n
 
 ## Design plan
 
-### Theme: a wizarding-school portfolio
-Parchment, candlelight, gold leaf and old-book typography. The look borrows the *feel* of a magical school story, using original names and artwork only (no official logos, crests, character names or fonts).
+### Theme: Harry Potter–inspired wizarding portfolio
+Parchment, candlelight, gold leaf and old-book typography, themed on the four Hogwarts houses. All artwork (shields, hat, Snitch, owl) is drawn in SVG for this site; no official logos, crests or film imagery are used.
 
 ### Four house themes × light / dark = 8 looks
-Chosen from the wand button in the header and remembered per visitor (`localStorage`), applied before first paint so there is no flash.
+Chosen from the **Sorting Hat** button in the header (it announces the house when you pick one), remembered per visitor (`localStorage`), and applied before first paint so there is no flash.
 
-| Theme | Colours | Virtue |
+| House | Colours | Virtue |
 | --- | --- | --- |
-| **Lion** (default) | Scarlet & gold | Courage |
-| **Serpent** | Emerald & silver | Ambition |
-| **Raven** | Sapphire & bronze | Wisdom |
-| **Badger** | Amber & ebony | Loyalty |
+| **Gryffindor** (default) | Scarlet & gold | Bravery |
+| **Slytherin** | Emerald & silver | Ambition |
+| **Ravenclaw** | Blue & bronze | Wisdom |
+| **Hufflepuff** | Yellow & black | Loyalty |
 
 - **Light — "Parchment":** aged-paper background, sepia ink, wax-seal accents.
 - **Dark — "Candlelit night":** deep night sky with twinkling stars and floating candles, gold-on-ink text.
+- The day/night button is labelled **Lumos** / **Nox**.
 - Follows the OS light/dark setting on the first visit.
 
-All colours are CSS custom properties on `<html data-theme="day|night" data-house="lion|serpent|raven|badger">`, the same pattern as `nitin_portfolio`'s `data-theme` / `data-ink`.
+All colours are CSS custom properties on `<html data-theme="day|night" data-house="gryffindor|slytherin|ravenclaw|hufflepuff">`, the same pattern as `nitin_portfolio`'s `data-theme` / `data-ink`.
 
 ### Typography
 - **Cinzel Decorative** — the name and section titles (engraved, storybook capitals)
@@ -49,13 +50,13 @@ All colours are CSS custom properties on `<html data-theme="day|night" data-hous
 ### Sections (mirrors nitin_portfolio's flow)
 | # | Section | Wizarding label | Content |
 | --- | --- | --- | --- |
-| — | Hero | *A letter from Bangalore* | Name with gold shimmer, typed rotating roles, tagline scroll, self-writing quill letter, wax-seal stats with count-up |
+| — | Hero | *Your letter has arrived* | Name with gold shimmer, typed rotating roles, mini moving portrait (photo) with an "of House …" plaque, self-writing quill letter, wax-seal stats, walking footprints |
 | I | Experience | **The Chronicles** | Tabs for Pazcare, Organic Delight, Kanga Travel, Glammint Media; bullets, tags and a wax-seal metric |
 | II | Career goal | **The Next Chapter** | Marketing, brand and growth strategy as the next step |
 | III | Projects | **Enchantments & Research** | Churn & risk analysis (Power BI), published research paper, leadership |
 | IV | Skills | **The Spellbook** | Six skill groups as book pages |
 | V | Education | **The Academy** | MBA, BBA, certifications |
-| VI | Contact | **Owl Post** | Email (copy button), LinkedIn, résumé |
+| VI | Contact | **Owl Post** | An owl flies in with a sealed letter; email (copy button), LinkedIn, résumé |
 
 ### Animation & interaction
 - Scroll reveal ("ink appears") on every block — `RevealObserver`, same as nitin_portfolio
@@ -65,6 +66,9 @@ All colours are CSS custom properties on `<html data-theme="day|night" data-hous
 - Gold shimmer sweep across the name
 - Dark mode: floating candles + twinkling stars; light mode: drifting gold dust
 - Wand sparkle trail following the pointer (desktop only)
+- **Golden Snitch** flutters across the screen every 20–30 s; catch it for 150 points to your house
+- Moving portrait: the photo breathes gently with a magical sheen and orbiting sparkles
+- Sorting Hat announcement when you change house
 - Everything switches off under `prefers-reduced-motion`
 
 ### Accessibility & responsiveness
