@@ -3,7 +3,7 @@
 /* ------------------------------------------------------------------
    Theme: a wizarding-school storybook. Parchment pages, gold leaf,
    wax seals and candlelight.
-   data-theme = day | night      data-house = lion | serpent | raven | badger
+   data-theme = day | night      data-house = gryffindor | slytherin | ravenclaw | hufflepuff
 ------------------------------------------------------------------- */
 :root {
   /* parchment (day) base */
@@ -19,7 +19,7 @@
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 10px 30px -12px rgba(60, 38, 14, 0.35);
   --dust: rgba(184, 137, 27, 0.55);
 
-  /* house: Lion (scarlet & gold) */
+  /* house: Gryffindor (scarlet & gold) */
   --primary: #7a1212;
   --on-primary: #fff6e0;
   --metal: #a67812;
@@ -28,21 +28,21 @@
   color-scheme: light;
 }
 
-:root[data-house="serpent"] {
+:root[data-house="slytherin"] {
   --primary: #1b5e3a;
   --metal: #6f7c88;
   --metal-light: #d5dbe1;
   --on-metal: #11181d;
   --dust: rgba(111, 124, 136, 0.5);
 }
-:root[data-house="raven"] {
+:root[data-house="ravenclaw"] {
   --primary: #1d2f6b;
   --metal: #8a5c26;
   --metal-light: #e0b07a;
   --on-metal: #1f1408;
   --dust: rgba(138, 92, 38, 0.5);
 }
-:root[data-house="badger"] {
+:root[data-house="hufflepuff"] {
   --primary: #8a5d00;
   --on-primary: #fff8e3;
   --metal: #26201a;
@@ -71,7 +71,7 @@
   --dust: rgba(255, 214, 120, 0.7);
   color-scheme: dark;
 }
-:root[data-theme="night"][data-house="serpent"] {
+:root[data-theme="night"][data-house="slytherin"] {
   --primary: #44b97a;
   --on-primary: #04140b;
   --metal: #c3ccd5;
@@ -82,7 +82,7 @@
   --bg-deep: #0c1712;
   --dust: rgba(190, 230, 205, 0.6);
 }
-:root[data-theme="night"][data-house="raven"] {
+:root[data-theme="night"][data-house="ravenclaw"] {
   --primary: #7c9cf0;
   --on-primary: #070d22;
   --metal: #d29b5c;
@@ -93,7 +93,7 @@
   --bg-deep: #0d1226;
   --dust: rgba(170, 195, 255, 0.6);
 }
-:root[data-theme="night"][data-house="badger"] {
+:root[data-theme="night"][data-house="hufflepuff"] {
   --primary: #f0c13e;
   --on-primary: #1a1405;
   --metal: #f0c13e;
@@ -229,7 +229,7 @@ a { color: inherit; }
 .btn:active { transform: translateY(1px); }
 .btn-primary { background: var(--primary); color: var(--on-primary); border-color: transparent; }
 .btn-metal { background: linear-gradient(135deg, var(--metal-light), var(--metal)); color: var(--on-metal); border-color: transparent; }
-:root[data-house="badger"]:not([data-theme="night"]) .btn-metal { background: #26201a; color: #f3d27a; }
+:root[data-house="hufflepuff"]:not([data-theme="night"]) .btn-metal { background: #26201a; color: #f3d27a; }
 
 .icon-btn {
   width: 42px; height: 42px; display: grid; place-items: center; cursor: pointer;
@@ -338,3 +338,130 @@ a { color: inherit; }
   .caret, .gilded, .star, .candle, .candle::before, .mote { animation: none !important; }
 }
 :focus-visible { outline: 2px dashed var(--metal); outline-offset: 3px; }
+
+/* ================================================================
+   Magic: moving portrait, house plaque, Snitch, owl, footprints, toast
+   ================================================================ */
+
+/* the current house's name, wherever .house-name appears */
+.house-name::after { content: "Gryffindor"; }
+:root[data-house="slytherin"] .house-name::after { content: "Slytherin"; }
+:root[data-house="ravenclaw"] .house-name::after { content: "Ravenclaw"; }
+:root[data-house="hufflepuff"] .house-name::after { content: "Hufflepuff"; }
+
+/* gilded, arch-topped frame for a moving portrait */
+.portrait {
+  position: relative;
+  padding: 8px;
+  border-radius: 220px 220px 16px 16px;
+  background:
+    linear-gradient(135deg, var(--metal-light) 0%, var(--metal) 30%, var(--metal-light) 52%, var(--metal) 75%, var(--metal-light) 100%);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(0, 0, 0, 0.25), inset 0 0 0 5px rgba(255, 255, 255, 0.15);
+  transition: background .5s ease;
+}
+.portrait::before {
+  /* fine engraved inner rim */
+  content: ""; position: absolute; inset: 3px;
+  border-radius: 216px 216px 13px 13px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+.portrait-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 212px 212px 9px 9px;
+  aspect-ratio: 4 / 5;
+  background: #1a1410;
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.45);
+}
+.portrait-inner img { animation: breathe 10s ease-in-out infinite; transform-origin: 50% 35%; }
+.portrait-inner::after {
+  /* candle-glow vignette + a slow magical sheen */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 35%, rgba(255, 244, 200, 0.28) 50%, transparent 65%),
+    radial-gradient(ellipse at 50% 35%, transparent 55%, rgba(20, 10, 0, 0.45) 100%);
+  background-size: 300% 100%, 100% 100%;
+  animation: sheen 7s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1.02) translate(0, 0); }
+  33% { transform: scale(1.06) translate(-1%, -0.6%); }
+  66% { transform: scale(1.04) translate(0.8%, 0.4%); }
+}
+@keyframes sheen { 0%, 100% { background-position: 120% 0, 0 0; } 50% { background-position: -20% 0, 0 0; } }
+
+.plaque {
+  display: inline-flex; flex-direction: column; align-items: center;
+  padding: .45rem 1.3rem .5rem;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--metal-light), var(--metal));
+  color: var(--on-metal);
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+:root[data-house="hufflepuff"]:not([data-theme="night"]) .plaque { color: #f3d27a; background: linear-gradient(180deg, #3a3128, #1c1712); }
+
+/* orbiting sparkles around the portrait */
+.orbit { position: absolute; inset: -12px; pointer-events: none; animation: spin 26s linear infinite; }
+.orbit i {
+  position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px;
+  background: var(--metal-light);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 4px var(--metal-light));
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* the Golden Snitch */
+.snitch {
+  position: fixed; left: 0; top: 0; z-index: 55;
+  width: 64px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer;
+  filter: drop-shadow(0 0 10px rgba(255, 210, 90, 0.75));
+}
+.snitch .wing { transform-box: fill-box; animation: flap .09s ease-in-out infinite alternate; }
+.snitch .wing.l { transform-origin: 100% 60%; }
+.snitch .wing.r { transform-origin: 0% 60%; }
+@keyframes flap { from { transform: scaleY(1) rotate(0); } to { transform: scaleY(.25) rotate(-6deg); } }
+.snitch-pop { position: fixed; z-index: 56; pointer-events: none; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 140, 0.9) 0%, rgba(255, 200, 80, 0.4) 30%, transparent 65%);
+  animation: pop .7s ease-out forwards; }
+@keyframes pop { from { transform: scale(.2); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+/* the post owl */
+.owl { width: 132px; height: auto; display: block; margin: 0 auto; }
+.owl .wing-l, .owl .wing-r { transform-box: fill-box; animation: owlFlap .5s ease-in-out infinite alternate; }
+.owl .wing-l { transform-origin: 100% 20%; }
+.owl .wing-r { transform-origin: 0% 20%; animation-delay: 0s; }
+@keyframes owlFlap { from { transform: rotate(0deg); } to { transform: rotate(-28deg); } }
+.owl .wing-r { animation-name: owlFlapR; }
+@keyframes owlFlapR { from { transform: rotate(0deg); } to { transform: rotate(28deg); } }
+.owl-fly { animation: bob 2.4s ease-in-out infinite; }
+.reveal .owl-enter { transform: translate(120px, -90px) rotate(12deg) scale(.6); opacity: 0; transition: transform 1.4s cubic-bezier(.2,.8,.2,1), opacity .8s ease; }
+.reveal.in .owl-enter { transform: none; opacity: 1; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* footprints that walk across a divider, one step at a time */
+.footsteps { display: flex; justify-content: center; gap: 22px; padding: 10px 0; }
+.footsteps svg { opacity: 0; animation: step 6s ease-in-out infinite; color: var(--ink-faint); }
+.footsteps svg:nth-child(odd) { transform: translateY(-9px) rotate(78deg); }
+.footsteps svg:nth-child(even) { transform: translateY(9px) rotate(98deg); }
+@keyframes step { 0% { opacity: 0; } 8% { opacity: .75; } 45% { opacity: .55; } 60%, 100% { opacity: 0; } }
+
+/* toast that "unrolls" from the bottom */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 70;
+  transform: translateX(-50%);
+  min-width: 260px; max-width: calc(100vw - 32px);
+  padding: .9rem 1.4rem; text-align: center;
+  background: var(--panel); color: var(--ink);
+  border: 1px solid var(--metal); border-radius: 14px;
+  box-shadow: var(--shadow), 0 0 40px -10px var(--metal);
+  animation: toastIn .45s cubic-bezier(.2,1.3,.3,1);
+}
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 24px) scale(.95); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-inner img, .portrait-inner::after, .orbit, .orbit i, .owl-fly, .owl .wing-l, .owl .wing-r, .footsteps svg { animation: none !important; }
+  .footsteps svg { opacity: .5; }
+  .reveal .owl-enter { transform: none; opacity: 1; transition: none; }
+}

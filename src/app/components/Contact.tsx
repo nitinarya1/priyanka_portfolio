@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Copy, Check, ArrowUpRight, Mail } from "lucide-react";
 import { profile } from "../data";
 import SectionHead from "./SectionHead";
-import Crest from "./Crest";
+import Owl from "./Owl";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -23,8 +23,8 @@ export default function Contact() {
         <SectionHead num="VI" title="Owl Post" kicker="Send word, and I'll write back" />
 
         <div className="panel relative overflow-hidden p-7 sm:p-12 text-center reveal">
-          <Crest size={64} className="mx-auto" />
-          <h3 className="display mt-6" style={{ fontSize: "clamp(1.9rem, 6vw, 3.2rem)" }}>
+          <Owl />
+          <h3 className="display mt-4" style={{ fontSize: "clamp(1.9rem, 6vw, 3.2rem)" }}>
             <span className="gilded gilded-ink">Let&apos;s write the next chapter.</span>
           </h3>
           <p className="mt-4 max-w-[54ch] mx-auto muted text-[1.15rem]">

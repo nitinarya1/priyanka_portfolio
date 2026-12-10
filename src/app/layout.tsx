@@ -25,7 +25,7 @@ try {
   var t = localStorage.getItem('pg-theme');
   var h = localStorage.getItem('pg-house');
   if (t !== 'day' && t !== 'night') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
-  if (['lion', 'serpent', 'raven', 'badger'].indexOf(h) < 0) h = 'lion';
+  if (['gryffindor', 'slytherin', 'ravenclaw', 'hufflepuff'].indexOf(h) < 0) h = 'gryffindor';
   document.documentElement.dataset.theme = t;
   document.documentElement.dataset.house = h;
 } catch (e) {}
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-theme="day"
-      data-house="lion"
+      data-house="gryffindor"
       suppressHydrationWarning
       className={`${display.variable} ${caps.variable} ${body.variable} ${quill.variable}`}
     >
