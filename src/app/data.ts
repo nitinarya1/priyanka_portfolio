@@ -45,7 +45,6 @@ export const credit = {
   links: [
     { emoji: "🌐", label: "Portfolio", href: "https://nitin-portfolio-mauve.vercel.app" },
     { emoji: "🐙", label: "GitHub", href: "https://github.com/nitinarya1" },
-    { emoji: "📄", label: "Résumé", href: "https://nitin-portfolio-mauve.vercel.app/resume.pdf" },
   ],
 };
 
