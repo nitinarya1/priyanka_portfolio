@@ -465,3 +465,28 @@ a { color: inherit; }
   .footsteps svg { opacity: .5; }
   .reveal .owl-enter { transform: none; opacity: 1; transition: none; }
 }
+
+/* footer credit badge: one compact, content-width pill */
+.credit {
+  display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem .7rem;
+  max-width: 100%;
+  padding: .4rem .5rem .4rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  color: var(--ink-soft);
+}
+.credit-rule { width: 1px; height: 1.1rem; background: var(--line-strong); }
+.credit-link {
+  display: inline-flex; align-items: center; gap: .3rem;
+  padding: .28rem .6rem;
+  border-radius: 999px;
+  color: var(--ink-faint);
+  text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.credit-link:hover { background: var(--panel-2); color: var(--metal); }
+@media (max-width: 520px) {
+  .credit { border-radius: 16px; padding: .55rem .6rem; }
+  .credit-rule { display: none; }
+}

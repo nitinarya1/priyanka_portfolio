@@ -57,32 +57,36 @@ export default function Contact() {
       </div>
 
       <footer className="mt-20" style={{ borderTop: "1px solid var(--line)" }}>
-        <div className="wrap flex flex-wrap justify-between gap-2 py-6 caps text-[0.66rem] faint">
+        <div className="wrap flex flex-col sm:flex-row items-center justify-between gap-x-6 gap-y-2 pt-7 caps text-[0.64rem] faint text-center">
           <span>© {new Date().getFullYear()} {profile.name} · {profile.location}</span>
           <span>Written by candlelight, with a little magic.</span>
         </div>
-        <div className="wrap flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pb-7 caps text-[0.66rem] faint">
-          <span>
-            Crafted with 🪄 by <span className="metal">{credit.name}</span>
-          </span>
-          <span aria-hidden>·</span>
-          <ul className="flex items-center gap-3">
-            {credit.links.map((l) => (
-              <li key={l.label}>
-                <a
-                  href={l.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  title={`${credit.name}'s ${l.label}`}
-                  aria-label={`${credit.name}'s ${l.label}`}
-                  className="inline-flex items-center gap-1 hover:opacity-100 opacity-80 transition-opacity"
-                >
-                  <span aria-hidden className="text-[0.9rem] leading-none">{l.emoji}</span>
-                  <span>{l.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+
+        <div className="wrap flex justify-center pt-5 pb-8 caps text-[0.64rem]">
+          {/* builder credit, fitted into one small badge */}
+          <div className="credit">
+            <span className="whitespace-nowrap">
+              Crafted with <span aria-hidden>🪄</span> by <span className="metal">{credit.name}</span>
+            </span>
+            <span className="credit-rule" aria-hidden />
+            <ul className="flex items-center gap-1">
+              {credit.links.map((l) => (
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={`${credit.name}'s ${l.label}`}
+                    aria-label={`${credit.name}'s ${l.label}`}
+                    className="credit-link"
+                  >
+                    <span aria-hidden className="text-[0.85rem] leading-none">{l.emoji}</span>
+                    <span>{l.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </footer>
     </section>

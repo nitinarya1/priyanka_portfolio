@@ -44,7 +44,7 @@ function QuillLetter() {
 
   const done = shown >= letterLines.length;
   return (
-    <div className="quill text-[1.12rem] sm:text-[1.2rem] leading-[1.75] min-h-[270px]" style={{ color: "var(--ink)" }} aria-label={letterLines.join(" ")}>
+    <div className="quill text-[1.12rem] sm:text-[1.2rem] leading-[1.75] min-h-[300px]" style={{ color: "var(--ink)" }} aria-label={letterLines.join(" ")}>
       <div aria-hidden>
         {letterLines.slice(0, shown).map((l, k) => (
           <p key={k} className={k === 0 ? "mb-2" : k === letterLines.length - 1 ? "mt-3" : ""} style={{ animation: "inkIn .4s ease" }}>{l}</p>
@@ -112,16 +112,17 @@ export default function Hero() {
   const role = useRotatingRole(profile.roles);
 
   return (
-    <section id="top" className="relative pt-10 sm:pt-16 pb-6">
+    <section id="top" className="relative pt-10 sm:pt-14 lg:pt-20 pb-6">
       <div className="wrap relative">
-        <div>
-          <div className="reveal">
+        <div className="grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] gap-12 lg:gap-12 items-center">
+          {/* intro */}
+          <div className="reveal min-w-0">
             <span className="ribbon">Your letter has arrived · {profile.location.split(",")[0]}</span>
-            <h1 className="display mt-6" style={{ fontSize: "clamp(3.2rem, 10vw, 6.4rem)" }}>
+            <h1 className="display mt-6" style={{ fontSize: "clamp(3rem, 8.4vw, 5.6rem)" }}>
               <span className="gilded gilded-ink block">{profile.firstName}</span>
               <span className="gilded gilded-ink block">{profile.lastName}</span>
             </h1>
-            <p className="caps text-[0.82rem] sm:text-[0.95rem] mt-6 min-h-[1.6em]">
+            <p className="caps text-[0.78rem] sm:text-[0.9rem] mt-6 min-h-[3.2em] sm:min-h-[1.6em]">
               <span className="metal">Currently · </span>
               <span>
                 {role}
@@ -129,9 +130,9 @@ export default function Hero() {
               </span>
             </p>
 
-            <p className="mt-6 max-w-[560px] text-[1.2rem] muted leading-relaxed">{profile.tagline}</p>
+            <p className="mt-5 max-w-[540px] text-[1.12rem] sm:text-[1.18rem] muted leading-relaxed">{profile.tagline}</p>
 
-            <div className="flex flex-wrap gap-3 mt-9">
+            <div className="flex flex-wrap gap-3 mt-8">
               <a href="#chronicles" className="btn btn-primary">Read the chronicles <ArrowDown size={15} /></a>
               <a href={profile.links.resume} target="_blank" rel="noreferrer" className="btn btn-metal">
                 <FileText size={15} /> Résumé
@@ -139,36 +140,37 @@ export default function Hero() {
               <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="btn">LinkedIn</a>
             </div>
           </div>
-        </div>
 
-        {/* the quill letter */}
-        <div className="reveal max-w-[660px] mx-auto mt-20">
-          <div className="panel p-7 sm:p-10 rotate-[-0.6deg]">
-            <div className="flex items-center justify-between mb-5">
-              <span className="caps text-[0.68rem] metal flex items-center gap-2"><Feather size={14} /> A letter, by quill</span>
-              <span className="seal w-11 h-11 caps text-[0.62rem]" aria-hidden>{profile.initials}</span>
+          {/* the quill letter */}
+          <div className="reveal w-full max-w-[560px] lg:max-w-[460px] mx-auto lg:mx-0 lg:justify-self-end" style={{ transitionDelay: "150ms" }}>
+            <div className="panel p-7 sm:p-9 lg:rotate-[1.2deg]">
+              <div className="flex items-center justify-between mb-5">
+                <span className="caps text-[0.68rem] metal flex items-center gap-2"><Feather size={14} /> A letter, by quill</span>
+                <span className="seal w-11 h-11 caps text-[0.62rem]" aria-hidden>{profile.initials}</span>
+              </div>
+              <QuillLetter />
             </div>
-            <QuillLetter />
           </div>
         </div>
 
-        {/* wax-seal stats */}
-        <ul className="mt-20 flex flex-wrap justify-center gap-y-8 gap-x-6 sm:gap-x-10">
-          {stats.map((s, k) => (
-            <li
-              key={s.label}
-              className="flex flex-col items-center text-center reveal w-[140px] sm:w-[150px]"
-              style={{ transitionDelay: `${k * 90}ms` }}
-            >
-              <div className="seal w-[118px] h-[118px] sm:w-[132px] sm:h-[132px]" style={{ rotate: `${[-6, 4, -3, 7, -4][k]}deg` }}>
-                <span className="display text-[1.55rem] sm:text-[1.8rem] relative" style={{ color: "var(--on-primary)" }}>
-                  <CountUp to={s.value} suffix={s.suffix} />
-                </span>
-              </div>
-              <span className="caps text-[0.68rem] mt-3 max-w-[150px] leading-snug muted">{s.label}</span>
-            </li>
-          ))}
-        </ul>
+        {/* wax-seal stats, on one ledger strip */}
+        <div className="panel mt-16 lg:mt-20 px-4 py-8 sm:px-8 reveal">
+          <ul className="flex flex-wrap justify-center gap-y-8">
+            {stats.map((s, k) => (
+              <li
+                key={s.label}
+                className="flex flex-col items-center text-center px-2 basis-1/2 sm:basis-1/3 lg:basis-1/5"
+              >
+                <div className="seal w-[92px] h-[92px] sm:w-[104px] sm:h-[104px]" style={{ rotate: `${[-6, 4, -3, 7, -4][k]}deg` }}>
+                  <span className="display text-[1.3rem] sm:text-[1.45rem] relative" style={{ color: "var(--on-primary)" }}>
+                    <CountUp to={s.value} suffix={s.suffix} />
+                  </span>
+                </div>
+                <span className="caps text-[0.64rem] mt-3 max-w-[140px] leading-snug muted">{s.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <Footsteps />
       </div>
