@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { ArrowDown, FileText, Feather } from "lucide-react";
 import { profile, stats, letterLines } from "../data";
 
@@ -95,12 +94,6 @@ function CountUp({ to, suffix }: { to: number; suffix: string }) {
   );
 }
 
-// eight sparkles spaced around the portrait
-const orbit = Array.from({ length: 8 }, (_, k) => {
-  const a = (k / 8) * Math.PI * 2;
-  return { x: 50 + Math.cos(a) * 52, y: 50 + Math.sin(a) * 54, s: k % 2 ? 0.7 : 1.15 };
-});
-
 /** Footprints that walk across the page, one step after another, toward the next section. */
 function Footsteps() {
   return (
@@ -121,7 +114,7 @@ export default function Hero() {
   return (
     <section id="top" className="relative pt-10 sm:pt-16 pb-6">
       <div className="wrap relative">
-        <div className="grid sm:grid-cols-[1fr_auto] gap-8 lg:gap-14 items-center">
+        <div>
           <div className="reveal">
             <span className="ribbon">Your letter has arrived · {profile.location.split(",")[0]}</span>
             <h1 className="display mt-6" style={{ fontSize: "clamp(3.2rem, 10vw, 6.4rem)" }}>
@@ -144,33 +137,6 @@ export default function Hero() {
                 <FileText size={15} /> Résumé
               </a>
               <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="btn">LinkedIn</a>
-            </div>
-          </div>
-
-          <div className="reveal flex flex-col items-center order-first sm:order-last justify-self-start sm:justify-self-end" style={{ transitionDelay: "150ms" }}>
-            <div className="relative w-[124px] sm:w-[180px] lg:w-[230px]">
-              <div className="orbit" aria-hidden>
-                {orbit.map((o, k) => (
-                  <i key={k} style={{ left: `${o.x}%`, top: `${o.y}%`, animationDelay: `${k * 0.4}s`, scale: `${o.s}` }} />
-                ))}
-              </div>
-              <div className="portrait">
-                <div className="portrait-inner">
-                  <Image
-                    src="/priyanka.webp"
-                    alt={`Portrait of ${profile.name}`}
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 124px, (max-width: 1024px) 180px, 230px"
-                    className="object-cover"
-                    style={{ objectPosition: "50% 28%" }}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="plaque !px-3 !py-1 -mt-4 relative z-[1]">
-              <span className="caps text-[0.58rem] sm:text-[0.62rem]">{profile.name}</span>
-              <span className="quill text-[0.8rem] sm:text-[0.88rem] leading-tight whitespace-nowrap">of House <span className="house-name" /></span>
             </div>
           </div>
         </div>

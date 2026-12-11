@@ -39,6 +39,16 @@ export const letterLines = [
   "Yours in data and good stories,",
 ];
 
+// Footer credit for the person who built this site.
+export const credit = {
+  name: "Nitin Arya",
+  links: [
+    { emoji: "🌐", label: "Portfolio", href: "https://nitin-portfolio-mauve.vercel.app" },
+    { emoji: "🐙", label: "GitHub", href: "https://github.com/nitinarya1" },
+    { emoji: "📄", label: "Résumé", href: "https://nitin-portfolio-mauve.vercel.app/resume.pdf" },
+  ],
+};
+
 export type Role = {
   id: string;
   company: string;
